@@ -1,0 +1,32 @@
+-- Highlight all current and future players in the server
+
+local Players = game:GetService("Players")
+
+-- Function to add highlight to a player's character
+local function highlightCharacter(character)
+	if not character then return end
+
+	-- Avoid duplicates
+	if character:FindFirstChild("Highlight") then return end
+
+	local highlight = Instance.new("Highlight")
+	highlight.FillColor = Color3.fromRGB(0, 255, 255) -- light blue glow
+	highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+	highlight.OutlineTransparency = 0
+	highlight.FillTransparency = 0.5
+	highlight.Adornee = character
+	highlight.Parent = character
+end
+
+-- Apply to current players
+for _, player in pairs(Players:GetPlayers()) do
+	player.CharacterAdded:Connect(highlightCharacter)
+	if player.Character then
+		highlightCharacter(player.Character)
+	end
+end
+
+-- Detect new players
+Players.PlayerAdded:Connect(function(player)
+	player.CharacterAdded:Connect(highlightCharacter)
+end)
